@@ -321,33 +321,261 @@
 
 //  Лабораторная работа №4 Массивы
 //Одномерные массивы 2.0
-try
-{
-    Random random = new Random();
-    string[] mas = new string[5];
-    Console.Write("Массив: ");
-    for (int i = 0; i < mas.Length; i++)
-    {
-        mas[i] = Convert.ToString(random.Next(10, 100), 2);
-        Console.Write($"{mas[i]}   ");
-    }
-    Console.WriteLine();
-    string D = Convert.ToString(random.Next(10, 100), 2);
-    Console.WriteLine($"Заданное двоичное число D: {D}");
-    int decimalD = Convert.ToInt32(D, 2);
-    int index = 0;
-    for (int i = 1; i < mas.Length; i++)
-    {
-        int currentVal = Convert.ToInt32(mas[i], 2);
-        int maxVal = Convert.ToInt32(mas[index], 2);
-        if (Math.Abs(currentVal - decimalD) > Math.Abs(maxVal - decimalD))
-        {
-            index = i;
-        }
-    }
-    Console.WriteLine($"Наиболее удаленное значение: {mas[index]}; его индекс: {index}");
-}
-catch (Exception ex)
-{
-    Console.WriteLine(ex.Message);
-}
+//try
+//{
+//    int[] mas = new int[17]; //int[] — массив целых чисел //mas — имя массива//[17] — размер (17 элементов, индексы от 0 до 16)
+//    Console.WriteLine("Введите 17 целых чисел:");
+//    for (int i = 0; i < mas.Length; i++) //mas.Length- длина массива = 17//for- повтори
+//    {
+//        Console.Write($"mas[{i}] = ");
+//        mas[i] = int.Parse(Console.ReadLine());//mas[i]- i-й элемент массива//int.Parse(...)-превращяет введенный текст в число
+//    }
+//    double sumPos = 0;   // сумма положительных (double, т.к. среднее будет дробным)
+//    int countPos = 0;    // количество положительных
+//    for (int i = 0; i < mas.Length; i++)//for- повтори
+//    {
+//        if (mas[i] > 0) //mas[i] > 0 -проверка: число положительное?
+//        {
+//            sumPos += mas[i];    // прибавляем к сумме
+//            countPos++;          // увеличиваем счётчик
+//        }
+//    }
+//    double srednee = sumPos / countPos;//sumPos — сумма всех положительных (3 + 5 + 7 = 15)// countPos — их количество (например, 3) 
+//    Console.WriteLine($"Среднее арифметическое положительных: {srednee:F2}");//srednee = 15 / 3 = 5.0
+//    double sumBig = 0;   // сумма подходящих элементов
+//    int countBig = 0;    // их количество
+//    for (int i = 0; i < mas.Length; i++)
+//    {
+//        if (Math.Abs(mas[i]) > srednee)   // |mas[i]| >(> srednee)-больше среднего?//Math.Abs(mas[i])-модуль числа (убирает минус)
+//        {
+//            sumBig += mas[i];    // прибавляем сам элемент (со знаком!) к сумме
+//            countBig++;          // увеличиваем счётчик(считаем количество)
+//        }
+//    }
+//    Console.WriteLine($"Количество элементов: {countBig}");
+//    Console.WriteLine($"Их сумма: {sumBig}");
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message);
+//}
+
+//Двумерные массивы 2.1
+//try
+//{
+//    Console.Write("Введите количество строк N: ");
+//    int N = int.Parse(Console.ReadLine());//превращает его в настоящее целое число
+//    Console.Write("Введите количество столбцов M: ");//int — тип коробки (только для целых чисел).//N — имя коробки(строка)//= — положить результат внутрь.
+//    int M = int.Parse(Console.ReadLine());//для столбцов//new- создать новый массив
+//    int[,] matrix = new int[N, M];//int[,]- двумерный массив целых чисел (две запятые в скобках = 2 измерения)//[N, M]-N строк и M столбцов
+//    Console.WriteLine("Введите элементы матрицы:");//matrix-имя массива
+//    for (int i = 0; i < N; i++)// i — номер строки
+//    {
+//        for (int j = 0; j < M; j++)// j — номер столбца// for- для или повторить N раз//i = 1 (первый раз)
+//        {
+//            Console.Write($"matrix[{i},{j}] = ");// Console.Write - выводит текст на экран без перехода на новую строку 
+//            matrix[i, j] = int.Parse(Console.ReadLine());// matrix[i, j]- число 7 кладётся в ячейку матрицы с адресом (i, j).
+//        }                         //matrix[i, j]- Это обращение к конкретной ячейке двумерного массива.
+//    }
+//    Console.WriteLine("\nМатрица:");// (\n)- чтобы пропустить одну строку(короче для красоты)
+//    for (int i = 0; i < N; i++)//Внешний (i) — идёт по строкам (0, 1, 2, ..., N-1)
+//    {
+//        for (int j = 0; j < M; j++)//Внутренний (j) — идёт по столбцам (0, 1, 2, ..., M-1)//for- повтори
+//        {
+//            Console.Write($"{matrix[i, j],4}");//:4 — выделяет под каждое число 4 символа, чтобы таблица была ровной.
+//        }
+//        Console.WriteLine();
+//    }
+//    int minCount = M + 1;   // минимальное количество (начинаем с большого числа)
+//    int minRow = 0;         // номер строки с минимумом
+//    for (int i = 0; i < N; i++)
+//    {
+//        int count = 0;  // счётчик одинаковых элементов в строке i
+//        for (int j = 0; j < M; j++)//for- повтори
+//        {
+//            for (int k = 0; k < M; k++)//k- ищем такой же элемент в другом столбце той же строки
+//            { 
+//                if (j != k && matrix[i, j] == matrix[i, k])//j != k — не сравниваем элемент сам с собой//matrix[i, j] == matrix[i, k] — элементы равны
+//                {
+//                    count++;  // нашли пару — увеличиваем счётчик
+//                    break;    // переходим к следующему j (не считаем дважды)
+//                }
+//            }
+//        }
+//        Console.WriteLine($"Строка {i}: одинаковых элементов = {count}");
+//        if (count < minCount)//В этой строке одинаковых элементов меньше, чем в предыдущем рекорде?
+//        {
+//            minCount = count;//count- сколько одинаковых в текущей строке//minCount- сколько одинаковых в лучшей (минимальной) строке, которую мы нашли раньше
+//            minRow = i;//номер этой лучшей строки//minCount = count-запоминаем новое минимальное значение
+//        }
+//    }
+//    Console.WriteLine($"\nСтрока с минимальным числом одинаковых элементов: {minRow}");
+//    Console.WriteLine($"Количество одинаковых элементов в ней: {minCount}");
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message);//ex.Message- текст ошибки
+//}
+
+
+//Тема №5 Работа со строками
+
+//Строковый тип данных 2.2
+//try
+//{
+//    Console.Write("Введите строку: ");//s = Console.ReadLine()- "привет мир" → s = "привет мир".
+//    string s = Console.ReadLine();//string — это тип данных для текста (строки)//string — это много символов подряд.
+//    string result = "";//"" — это пустая строка (ноль символов)
+//    for (int i = 0; i < s.Length; i++)// s.Length- длина строки//i++ - переходим к следующему символу//// идём по каждому символу строки//for- повтори
+//    {
+//        if (s[i] != ' ')// если символ НЕ пробел
+//        {
+//            result += s[i];// приклеиваем его к результату
+//        }
+//        else if (i == 0 || s[i - 1] != ' ') // иначе, если это первый символ ИЛИ перед ним не пробел
+//        {
+//            result += ' ';// приклеиваем ОДИН пробел// ||-(ИЛИ)
+//        }          
+//    }
+//    Console.WriteLine("Результат: " + result);//В коде знак + — это и есть твоя рука, которая дописывает переменную result после слова "Результат: ".
+
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message);
+//}
+
+//Символьный тип данных 2.3
+//try
+//{
+//    Console.Write("Введите английские слова через пробел: ");
+//    string input = Console.ReadLine();//string input- Переменная типа текст с именем input//Console.ReadLine()-Читает то, что ты напечатала, как строку.
+//    string[] words = input.Split(' ');//string[]- массив строк (каждый элемент — одно слово).//words- имя массива//input.Split(' ')- разрезает строку по пробелам
+//    Array.Sort(words);//отсортировать массив//Array-содержит готовые функции для работы с массивами(класс помощник)
+//    Console.WriteLine("Слова по алфавиту:");//Печатает подсказку на экране (без перехода на новую строку).
+//    for (int i = 0; i < words.Length; i++)//words.Length-(тип int) количество слов//for- повтори
+//    {
+//        Console.Write(words[i] + " ");  //words[i]- i-е слово//i -счётчик цикла (индекс)
+//    }
+//    Console.WriteLine();  
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message);
+//}
+
+//методы и библиотеки №6
+//на гитхабе
+
+//Структуры и перечесление №7
+
+//Структуры 2.4
+//struct Train//создаём свой тип данных "Поезд"
+//{
+//    public int number;// номер поезда
+//    public string arrivalStation;// пункт прибытия
+//    public DateTime arrivalTime;// время прибытия//DateTime.Parse(...) — превращает текст, введённый пользователем (например, "08:30"), в настоящее значение даты-времени, с которым можно работать математически.
+//    public string departureStation;// пункт отбытия//string — это буквы, слова, предложения или любые другие символы.
+//    public DateTime departureTime; // время отбытия
+//    public void Print()//«Создай открытую команду "Напечатать", которая просто выводит информацию на экран и ничего не требует взамен».
+//    {
+//        Console.WriteLine($"№ поезда: {number}");
+//        Console.WriteLine($"  Прибытие:  {arrivalStation}, {arrivalTime:HH:mm}");
+//        Console.WriteLine($"  Отбытие:   {departureStation}, {departureTime:HH:mm}");
+//        TimeSpan diff = departureTime - arrivalTime;//(Время отбытия) МИНУС (Время прибытия) = (Сколько поезд был в пути)//arrivalTime (прибытие) = 08:00//departureTime (отбытие) = 16:30
+//        Console.WriteLine($"  В пути:    {diff.Hours} ч {diff.Minutes} мин");//diff — это как электронные часы. diff.Hours показывает цифры до двоеточия
+//    }
+//}
+
+//try//«Попробуй выполнить код».
+//{
+//    Console.Write("Сколько поездов вводить? ");
+//    int n = int.Parse(Console.ReadLine()!);
+
+//    Train[] trains = new Train[n];//Train[]- массив структур типа Train//new Train[n]- создать n "анкет"
+
+//    // Заполнение массива структур
+//    for (int i = 0; i < trains.Length; i++)
+//    {
+//        Console.WriteLine($"\n--- Поезд №{i + 1} ---");
+//        Console.Write("Номер поезда: ");
+//        trains[i].number = int.Parse(Console.ReadLine()!);
+//        Console.Write("Пункт прибытия: ");
+//        trains[i].arrivalStation = Console.ReadLine()!;
+//        Console.Write("Время прибытия (HH:mm): ");
+//        trains[i].arrivalTime = DateTime.Parse(Console.ReadLine()!);
+//        Console.Write("Пункт отбытия: ");
+//        trains[i].departureStation = Console.ReadLine()!;//Прочитай то, что я напечатаю на клавиатуре, и запиши это в поле "Станция отбытия" для i-го поезда»
+//        Console.Write("Время отбытия (HH:mm): ");
+//        trains[i].departureTime = DateTime.Parse(Console.ReadLine()!);//.departureTime — находим в ней графу «Время отбытия».    
+//    }                                                                      //DateTime.Parse- Он берёт текст "16:30" и превращает его в настоящий объект времени (DateTime
+//Console.ReadLine() — ты диктуешь время диспетчеру: "Шестнадцать тридцать".
+//    // Порог: 7 часов 20 минут
+//    TimeSpan threshold = new TimeSpan(7, 20, 0);
+//    Console.WriteLine("\n=== Поезда в пути больше 7 ч 20 мин ===");
+//    bool found = false;
+//    for (int i = 0; i < trains.Length; i++)
+//    {
+//        // Считаем время в пути через TimeSpan
+//        TimeSpan travelTime = trains[i].departureTime - trains[i].arrivalTime;//trains[i].departureTime — время, когда поезд отбыл (например, 16:30).
+//        // Если поезд едет через полночь — добавляем сутки                 trains[i].arrivalTime — время, когда поезд прибыл (например, 08:00).
+//        if (travelTime < TimeSpan.Zero)
+//        {
+//            travelTime = travelTime.Add(new TimeSpan(24, 0, 0));//travelTime — имя переменной куда мы кладём этот отрезок.
+//        }                                            // .Add(...)- Это команда «прибавить». Она берёт то, что в скобках (24 часа), и складывает с переменной travelTime.
+//«Посчитай (travelTime + 24 часа) и положи этот новый результат обратно в переменную travelTime».
+//        if (travelTime > threshold)//Если время в пути больше, чем 7 часов 20 минут (наш порог)
+//        {
+//            trains[i].Print();
+//            found = true;//Хотя бы один подходящий поезд найден
+//        }
+//    }
+
+//    if (!found)//Если галочка НЕ стоит
+//    {
+//        Console.WriteLine("Таких поездов нет.");
+//    }
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message);
+//}
+
+//Лабораторная работа №8. Работа с датой и временем.
+//DateTime dateNow = DateTime.Now;// DateTime.Now — это как посмотреть на настенные часы и записать, сколько сейчас времени.
+//Console.WriteLine($"Текущая дата: {dateNow}");
+//Console.WriteLine(new string('-', 40));
+//string[] fullNames = { "Иванов Иван Иванович", "Петрова Анна Сергеевна", "Сидоров Петр Алексеевич" };
+//char[] genders = { 'м', 'ж', 'м' };
+//DateTime[] birthDates = { DateTime.Parse("1955-05-20"), DateTime.Parse("1960-08-15"), DateTime.Parse("1990-01-01") };
+//DateTime[] hireDates = { DateTime.Parse("1985-10-10"), DateTime.Parse("1990-03-01"), DateTime.Parse("2015-06-15") };
+//Console.WriteLine(" Возраст и стаж в днях ");
+//for (int i = 0; i < fullNames.Length; i++)
+//{
+//    int age = dateNow.Year - birthDates[i].Year;
+//    if (dateNow < birthDates[i].AddYears(age))
+//    {
+//        age--;
+//    }
+//    TimeSpan diff = dateNow - hireDates[i];
+//    int daysWorked = diff.Days;
+//    Console.WriteLine($"Сотрудник: {fullNames[i]}");
+//    Console.WriteLine($"  Дата рождения: {birthDates[i]:dd.MM.yyyy} (Возраст: {age} лет)");
+//    Console.WriteLine($"  Дата приема: {hireDates[i]:dd.MM.yyyy} (Отработано дней: {daysWorked})");
+//    Console.WriteLine();
+//}
+//Console.WriteLine(new string('-', 40));
+//Console.WriteLine(" Пенсионеры со стажем > 30 лет ");
+//for (int i = 0; i < fullNames.Length; i++)
+//{
+//    int age = dateNow.Year - birthDates[i].Year;
+//    if (dateNow < birthDates[i].AddYears(age)) age--;
+//    bool isOver30Years = hireDates[i].AddYears(30) < dateNow;
+//    bool isPensioner = (genders[i] == 'м' && age >= 60) || (genders[i] == 'ж' && age >= 55);
+//    if (isPensioner && isOver30Years)
+//    {
+//        Console.WriteLine($"Найден: {fullNames[i]}");
+//        Console.WriteLine($"  Пол: {genders[i]}, Возраст: {age}, Стаж > 30 лет. Принят: {hireDates[i]:dd.MM.yyyy}");
+//    }
+//}
+//Console.ReadLine();
