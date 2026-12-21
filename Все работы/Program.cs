@@ -542,13 +542,30 @@
 //}
 
 //Лабораторная работа №8. Работа с датой и временем.
-//DateTime dateNow = DateTime.Now;// DateTime.Now — это как посмотреть на настенные часы и записать, сколько сейчас времени.
+//DateTime dateNow = DateTime.Now;// DateTime.Now — это как посмотреть на настенные часы и записать, сколько сейчас времени
+//Console.WriteLine($"Текущая дата: {dateNow}");//DateTime dateNow-Создаём переменную типа «дата и время»
+//Console.WriteLine(new string('-', 40));//Создаёт строку из 40 символов - — это просто разделитель --//($"..") Интерполированная строка — вместо {dateNow} подставится значение переменной
 //Console.WriteLine($"Текущая дата: {dateNow}");
 //Console.WriteLine(new string('-', 40));
 //string[] fullNames = { "Иванов Иван Иванович", "Петрова Анна Сергеевна", "Сидоров Петр Алексеевич" };
 //char[] genders = { 'м', 'ж', 'м' };
 //DateTime[] birthDates = { DateTime.Parse("1955-05-20"), DateTime.Parse("1960-08-15"), DateTime.Parse("1990-01-01") };
 //DateTime[] hireDates = { DateTime.Parse("1985-10-10"), DateTime.Parse("1990-03-01"), DateTime.Parse("2015-06-15") };
+
+//Console.WriteLine(" Возраст и стаж в днях ");//DateTime.Parse("1955-05-20") превращает текст в дату, с которой можно работать (складывать, вычитать).
+//for (int i = 0; i < fullNames.Length; i++)//Вычисление возраста и стажа////i = 0 — начинаем с первого сотрудника
+//{                              ////i < fullNames.Length — пока не дойдём до конца (Length = 3)
+//    int age = dateNow.Year - birthDates[i].Year;//Просто вычитаем год рождения из текущего годаНапример: 2026 - 1955 = 71
+//   Проверка дн рождения
+//    if (dateNow < birthDates[i].AddYears(age))//birthDates[i].AddYears(age) — берём дату рождения и прибавляем к ней вычисленный возраст
+//    {      //Пример: Иванов родился 20.05.1955. Сегодня 21.12.2026.//Если сегодня меньше этой даты → день рождения ещё не наступил → уменьшаем возраст на 1
+//        age--;// уменьшаем на 1, если день рождения ещё не наступил
+//    }
+//Пример: Иванов принят 10.10.1985. Сегодня 21.12.2026.
+//    TimeSpan diff = dateNow - hireDates[i];//TimeSpan — это разница между двумя датами (промежуток времени)////hireDates[i] — это дата, когда сотрудника приняли на работу
+//    int daysWorked = diff.Days;//берёт количество дней из разницы между двумя датами и сохраняет его в переменную daysWorked//.Days — берём из этого промежутка количество дней
+//    Console.WriteLine($"Сотрудник: {fullNames[i]}");//Выведи на экран слово "Сотрудник:", а следом подставь имя сотрудника под номером i из нашего списка»
+//    Console.WriteLine($"  Дата рождения: {birthDates[i]:dd.MM.yyyy} (Возраст: {age} лет)");//Программа видит $"..." и понимает, что нужно искать фигурные скобки.
 //Console.WriteLine(" Возраст и стаж в днях ");
 //for (int i = 0; i < fullNames.Length; i++)
 //{
@@ -566,16 +583,117 @@
 //}
 //Console.WriteLine(new string('-', 40));
 //Console.WriteLine(" Пенсионеры со стажем > 30 лет ");
-//for (int i = 0; i < fullNames.Length; i++)
-//{
-//    int age = dateNow.Year - birthDates[i].Year;
-//    if (dateNow < birthDates[i].AddYears(age)) age--;
-//    bool isOver30Years = hireDates[i].AddYears(30) < dateNow;
-//    bool isPensioner = (genders[i] == 'м' && age >= 60) || (genders[i] == 'ж' && age >= 55);
-//    if (isPensioner && isOver30Years)
-//    {
-//        Console.WriteLine($"Найден: {fullNames[i]}");
-//        Console.WriteLine($"  Пол: {genders[i]}, Возраст: {age}, Стаж > 30 лет. Принят: {hireDates[i]:dd.MM.yyyy}");
+
+//for (int i = 0; i < fullNames.Length; i++)//for Цикл — повторяет одно и то же действие несколько раз
+//{      //int i = 0- Создаём счётчик i, начинаем с 0 (первый сотрудник)//i < fullNames.Length- Пока i меньше количества сотрудников (3), продолжаем
+//    int age = dateNow.Year - birthDates[i].Year;//dateNow.Year = 2026 (текущий год)//birthDates[i].Year = 1955 (год рождения)
+//    if (dateNow < birthDates[i].AddYears(age)) age--;//age = 2026 - 1955 = 71// (dateNow < birthDates[i].AddYears(age))-сегодняшняя дата меньше даты дня рождения?
+//    bool isOver30Years = hireDates[i].AddYears(30) < dateNow;//age-- НЕ выполняется//bool isOver30Years-Создаём переменную, которая будет хранить true (да) или false (нет)
+//      (genders[i] == 'м' && age >= 60)//genders[i] == 'м' — пол мужской? -Мужчина-пенсионер//&& — И (оба условия должны быть true)//age >= 60 — возраст 60 лет или больше?
+//    bool isPensioner = (genders[i] == 'м' && age >= 60) || (genders[i] == 'ж' && age >= 55);//hireDates[i]-Берём дату, когда сотрудника приняли на работу
+//if (isPensioner && isOver30Years)//.AddYears(30)они выполняются только тогда, когда сотрудник — пенсионер И работает больше 30 лет.
+//    if (isPensioner && isOver30Years)//.AddYears(30)- Прибавляем к этой дате 30 лет//(genders[i] == 'м' && age >= 60) || (genders[i] == 'ж' && age >= 55) человек пенсионер, если он ИЛИ мужчина 60+ ИЛИ женщина 55+.
+//    {                     ////(genders[i] == 'м' && age >= 60) || (genders[i] == 'ж' && age >= 55) человек пенсионер, если он, ИЛИ мужчина 60+ ИЛИ женщина 55+.
+//        Console.WriteLine($"Найден: {fullNames[i]}");//fullNames[i] - Подставляет ФИО сотрудника под номером i//($"- можно вставлять переменные в {}
+//        Console.WriteLine($"  Пол: {genders[i]}, Возраст: {age}, Стаж > 30 лет. Принят: {hireDates[i]:dd.MM.yyyy}");//hireDates[i]- Массив (список) дат приёма сотрудников на работу
 //    }
 //}
-//Console.ReadLine();
+//Console.ReadLine();//Прочитать строку, которую введёт пользователь
+
+//Лабораторная работа №9. Классы и объекты.
+//гитхаб Lad9Data
+
+//Лабораторная работа №10. Наследование от простых классов.
+//using System;   // библиотека для Console
+
+//namespace Lab12  
+//{
+//    class Coin
+//    {
+//        public int nominal;   // поле 1: номинал монеты (1, 2, 5, 10..)
+//        public int count;     // поле 2: количество монет
+//        // Конструктор — заполняет поля при создании объекта
+//        public Coin(int n, int c)//Два параметра, которые передаём при создании//public- Можно вызывать снаружи
+//        {
+//            nominal = n; //Записываем параметр n в поле nominal
+//            count = c;//Записываем параметр c в поле count
+//        }
+//        // Функция обработки из табл. 10.1: сумма монет = номинал * количество
+//        public virtual int Sum()//virtual-Потомок может переопределить этот метод (заменить формулу)//Sum() — вычисляет сумму//Sum() = 5 × 10 = 50 грн
+//        {
+//            return nominal * count;//Умножает номинал на количество и возвращает результат.
+//        }
+//        // Вывод информации об объекте
+//        public virtual void Show()//Show() — выводит информацию
+//        {
+//            Console.WriteLine("Монета: номинал " + nominal + " грн, количество " + count);//Склеивает текст и значения полей через +.
+//            Console.WriteLine("  Сумма монет = " + Sum() + " грн");//Sum() — вызывает метод Sum(), который считает nominal * count
+//        }
+//    }   // ← закрываем родителя
+//    // : Coin — наследует поля и методы родителя (отношение is-a)
+//    class DollarCoin : Coin//Это объявление класса-потомка- строка, которая говорит: «DollarCoin наследует всё от Coin».
+//    {////class DollarCoin : Coin — это наследование: потомок берёт у родителя всё (кроме конструктора) и добавляет своё.
+        
+//        public double rateUSD;   // поле потомка: стоимость 1 $ в гривне
+
+//        // Конструктор потомка: 3 параметра
+//        // : base(n, c) — первые 2 передаём в конструктор РОДИТЕЛЯ
+//        public DollarCoin(int n, int c, double r) : base(n, c)//: base(n, c) — это как эстафета: «Родитель, возьми n и c, заполни свои поля, а r я сам обработаю».
+//        {
+//            rateUSD = (r <= 0) ? 1 : r;   // защита от деления на ноль.
+//        }
+
+//        // Функция обработки из табл. 11.4: стоимость монет в ЦЕНТАХ
+//        // Логика: сумма_в_грн / курс_грн_за_$ = доллары; *100 = центы
+//        public double Cents()
+//        {
+//            return Sum() / rateUSD * 100;   // Sum() берём у родителя
+//        }
+
+//        // override — переопределяем Show(), добавляем курс и центы
+//        public override void Show()//void — означает «ничего не возвращать».
+//        {
+//            Console.WriteLine("Монета (долларовая): номинал " + nominal + " грн, количество " + count);
+//            Console.WriteLine("  Сумма монет = " + Sum() + " грн");
+//            Console.WriteLine("  Курс $ в грн: " + rateUSD.ToString("F2"));
+//            Console.WriteLine("  Стоимость монет в центах: " + Cents().ToString("F2"));
+//        }
+//    }
+
+   
+//    class Program
+//    {
+//        static void Main(string[] args)//Это точка входа (кнопка «Старт») в любую консольную программу на C#.
+//        {
+//            Console.OutputEncoding = System.Text.Encoding.UTF8;//Настрой консоль так, чтобы она правильно отображала русский текст и спецсимволы.
+//            Console.WriteLine("=== Класс-родитель (Coin) ===");
+//            Console.Write("Номинал монеты: ");
+//            int n1 = int.Parse(Console.ReadLine());     // читаем целое число
+//            Console.Write("Количество монет: ");
+//            int c1 = int.Parse(Console.ReadLine());
+
+//            Coin coin = new Coin(n1, c1);   // вызов конструктора родителя//new Coin(n1, c1) — завод собирает объект по твоим введённым числам.
+//            coin.Show();//сoin.Show() — объект распечатывает свой «паспорт» на экран.
+
+//            Console.WriteLine("\n=== Класс-потомок (DollarCoin) ===");
+//            Console.Write("Номинал монеты: ");
+//            int n2 = int.Parse(Console.ReadLine());
+//            Console.Write("Количество монет: ");
+//            int c2 = int.Parse(Console.ReadLine());
+//            Console.Write("Курс $ в грн: ");
+//            double r2 = double.Parse(Console.ReadLine());   // читаем дробное число
+//            DollarCoin dcoin = new DollarCoin(n2, c2, r2);   // конструктор потомка
+//            dcoin.Show();
+//            // Переменная типа родителя = объект потомка (это и есть is-a)
+//            Console.WriteLine("\n=== Проверка наследования (is-a) ===");
+//            Coin refCoin = new DollarCoin(10, 5, 40);   // потомок в переменной родителя
+//            refCoin.Show();   // вызовется Show() ПОТОМКА (override) — полиморфизм
+
+//            Console.ReadLine();
+//        }
+//    }
+//}
+
+//Лабораторная работа №11. Полиморфизмы методов класса
+// гитхаб Lab11
+
